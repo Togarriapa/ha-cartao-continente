@@ -1,5 +1,10 @@
 # Cartão Continente for Home Assistant
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Togarriapa/ha-cartao-continente/main/custom_components/cartao_continente/brand/dark_logo.png">
+  <img src="https://raw.githubusercontent.com/Togarriapa/ha-cartao-continente/main/custom_components/cartao_continente/brand/logo.png" alt="Cartão Continente logo" height="96">
+</picture>
+
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-togarriapa-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/togarriapa)
 
 Unofficial custom integration that shows your [Cartão Continente](https://www.cartaocontinente.pt) balance and purchases in Home Assistant. It reads the **e-invoice emails** Continente sends after each purchase (turn on *Fatura Eletrónica* in your account), because the website no longer shows account data and its login is protected by reCAPTCHA. Nothing here logs in to Continente.
