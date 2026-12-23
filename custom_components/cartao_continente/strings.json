@@ -7,14 +7,65 @@
         "data": {
           "imap_entry_id": "Mailbox"
         }
+      },
+      "reauth_confirm": {
+        "title": "Fix the mailbox login",
+        "description": "Cartão Continente cannot read the mailbox \"{mailbox}\". The login is kept by Home Assistant's IMAP integration, not by this one: open the IMAP integration, fix or re-enter the password there, then confirm here (or pick another mailbox).",
+        "data": {
+          "imap_entry_id": "Mailbox"
+        }
+      },
+      "reconfigure": {
+        "title": "Change mailbox",
+        "description": "Pick the IMAP mailbox the Continente e-invoices arrive in. Now: \"{mailbox}\".",
+        "data": {
+          "imap_entry_id": "Mailbox"
+        }
       }
     },
     "error": {
-      "cannot_connect": "Could not read that mailbox."
+      "cannot_connect": "Could not read that mailbox.",
+      "invalid_auth": "The IMAP login for that mailbox was refused. Fix it in the IMAP integration."
     },
     "abort": {
       "already_configured": "This mailbox is already used for Cartão Continente.",
-      "no_imap": "Set up the IMAP integration for the mailbox that receives the Continente e-invoices first."
+      "no_imap": "Set up the IMAP integration for the mailbox that receives the Continente e-invoices first.",
+      "reauth_successful": "The mailbox can be read again.",
+      "reconfigure_successful": "The mailbox was changed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cartão Continente options",
+        "description": "How far back to read e-invoices and how often to check the mailbox.",
+        "data": {
+          "lookback_days": "Days to read back",
+          "poll_minutes": "Check every (minutes)"
+        },
+        "data_description": {
+          "lookback_days": "Only emails from this many days back are read. Spending statistics keep the older days they already saw.",
+          "poll_minutes": "How often the mailbox is checked for new receipts."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "imap_login_failed": {
+      "message": "The IMAP login for the mailbox \"{mailbox}\" was refused. Fix the password in Home Assistant's IMAP integration."
+    },
+    "imap_missing": {
+      "message": "The IMAP integration entry this uses was removed. Pick another mailbox."
+    }
+  },
+  "issues": {
+    "no_receipts": {
+      "title": "No Continente receipt for {days} days",
+      "description": "No e-invoice from Continente has arrived for more than {days} days. Check that Fatura Eletrónica is still on for your card and that the e-invoices still go to the mailbox this integration reads."
+    },
+    "imap_not_loaded": {
+      "title": "The IMAP mailbox \"{mailbox}\" is not loaded",
+      "description": "The IMAP integration entry \"{mailbox}\" that Cartão Continente reads is disabled or failing to load. Open the IMAP integration and fix or enable that entry."
     }
   },
   "entity": {
@@ -31,7 +82,8 @@
       "total_earned": { "name": "Earned with the card" },
       "last_purchase": { "name": "Last purchase" },
       "last_purchase_time": { "name": "Last purchase time" },
-      "month_spent": { "name": "Spent this month" }
+      "month_spent": { "name": "Spent this month" },
+      "last_receipt": { "name": "Last receipt" }
     }
   }
 }

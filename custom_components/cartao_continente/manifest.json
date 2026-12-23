@@ -3,11 +3,11 @@
   "name": "Cartão Continente",
   "codeowners": ["@Togarriapa"],
   "config_flow": true,
-  "dependencies": ["imap"],
+  "dependencies": ["imap", "recorder"],
   "documentation": "https://github.com/Togarriapa/ha-cartao-continente",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/Togarriapa/ha-cartao-continente/issues",
   "requirements": ["pypdf>=4.0"],
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

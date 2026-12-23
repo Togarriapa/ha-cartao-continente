@@ -10,6 +10,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import ContinenteConfigEntry
 from .const import DOMAIN
+from .invoices import cap_items
 
 
 async def async_setup_entry(
@@ -22,6 +23,7 @@ class ContinenteReceiptEvent(CoordinatorEntity, EventEntity):
     _attr_has_entity_name = True
     _attr_translation_key = "receipt"
     _attr_event_types = ["new_receipt"]
+    _unrecorded_attributes = frozenset({"items", "payments"})  # keep the recorder small
 
     def __init__(self, entry: ContinenteConfigEntry) -> None:
         super().__init__(entry.runtime_data)
@@ -53,6 +55,8 @@ class ContinenteReceiptEvent(CoordinatorEntity, EventEntity):
                 "earned": r.get("earned"),
                 "balance": r.get("balance"),
                 "date": r["time"].isoformat() if r.get("time") else None,
+                "items": cap_items(r.get("items")) or None,
+                "payments": r.get("payments") or None,
             }
             self._trigger_event("new_receipt", {k: v for k, v in attrs.items() if v is not None})
         self.async_write_ha_state()

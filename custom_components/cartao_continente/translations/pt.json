@@ -1,0 +1,89 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cartão Continente",
+        "description": "Lê os emails de fatura eletrónica que o Continente envia após cada compra. Escolha a caixa de correio IMAP onde chegam (configurada com a integração IMAP do Home Assistant).",
+        "data": {
+          "imap_entry_id": "Caixa de correio"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Corrigir o acesso à caixa de correio",
+        "description": "O Cartão Continente não consegue ler a caixa de correio \"{mailbox}\". O acesso é guardado pela integração IMAP do Home Assistant, não por esta: abra a integração IMAP, corrija ou volte a introduzir a palavra-passe aí e confirme aqui (ou escolha outra caixa de correio).",
+        "data": {
+          "imap_entry_id": "Caixa de correio"
+        }
+      },
+      "reconfigure": {
+        "title": "Mudar de caixa de correio",
+        "description": "Escolha a caixa de correio IMAP onde chegam as faturas eletrónicas do Continente. Atual: \"{mailbox}\".",
+        "data": {
+          "imap_entry_id": "Caixa de correio"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível ler essa caixa de correio.",
+      "invalid_auth": "O acesso IMAP a essa caixa de correio foi recusado. Corrija-o na integração IMAP."
+    },
+    "abort": {
+      "already_configured": "Esta caixa de correio já é usada para o Cartão Continente.",
+      "no_imap": "Configure primeiro a integração IMAP para a caixa de correio que recebe as faturas eletrónicas do Continente.",
+      "reauth_successful": "A caixa de correio voltou a poder ser lida.",
+      "reconfigure_successful": "A caixa de correio foi alterada."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções do Cartão Continente",
+        "description": "Quantos dias para trás ler as faturas eletrónicas e com que frequência verificar a caixa de correio.",
+        "data": {
+          "lookback_days": "Dias a ler para trás",
+          "poll_minutes": "Verificar a cada (minutos)"
+        },
+        "data_description": {
+          "lookback_days": "Só são lidos os emails dos últimos dias indicados. As estatísticas de gastos mantêm os dias mais antigos que já viram.",
+          "poll_minutes": "Com que frequência a caixa de correio é verificada à procura de novos talões."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "imap_login_failed": {
+      "message": "O acesso IMAP à caixa de correio \"{mailbox}\" foi recusado. Corrija a palavra-passe na integração IMAP do Home Assistant."
+    },
+    "imap_missing": {
+      "message": "A entrada da integração IMAP usada por esta foi removida. Escolha outra caixa de correio."
+    }
+  },
+  "issues": {
+    "no_receipts": {
+      "title": "Sem talões do Continente há {days} dias",
+      "description": "Não chega nenhuma fatura eletrónica do Continente há mais de {days} dias. Verifique se a Fatura Eletrónica continua ativa no seu cartão e se as faturas eletrónicas continuam a ser enviadas para a caixa de correio que esta integração lê."
+    },
+    "imap_not_loaded": {
+      "title": "A caixa de correio IMAP \"{mailbox}\" não está carregada",
+      "description": "A entrada \"{mailbox}\" da integração IMAP que o Cartão Continente lê está desativada ou a falhar ao carregar. Abra a integração IMAP e corrija ou ative essa entrada."
+    }
+  },
+  "entity": {
+    "event": {
+      "receipt": {
+        "name": "Talão",
+        "state_attributes": {
+          "event_type": { "state": { "new_receipt": "Novo talão" } }
+        }
+      }
+    },
+    "sensor": {
+      "balance": { "name": "Saldo do cartão" },
+      "total_earned": { "name": "Ganho com o cartão" },
+      "last_purchase": { "name": "Última compra" },
+      "last_purchase_time": { "name": "Hora da última compra" },
+      "month_spent": { "name": "Gasto este mês" },
+      "last_receipt": { "name": "Último talão" }
+    }
+  }
+}
