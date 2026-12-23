@@ -5,6 +5,8 @@
   <img src="https://raw.githubusercontent.com/Togarriapa/ha-cartao-continente/main/custom_components/cartao_continente/brand/logo.png" alt="Cartão Continente logo" height="96">
 </picture>
 
+[![Add to my Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Togarriapa&repository=ha-cartao-continente&category=integration)
+
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-togarriapa-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/togarriapa)
 
 Unofficial custom integration that shows your [Cartão Continente](https://www.cartaocontinente.pt) balance and purchases in Home Assistant. It reads the **e-invoice emails** Continente sends after each purchase (turn on *Fatura Eletrónica* in your account), because the website no longer shows account data and its login is protected by reCAPTCHA. Nothing here logs in to Continente.
@@ -59,7 +61,7 @@ It reads only emails from `noreply@cartaocontinente.pt` within the lookback wind
 ## Install
 
 1. Set up Home Assistant's **IMAP** integration for the mailbox that receives the e-invoices (for Gmail: `imap.gmail.com` and an app password).
-2. **HACS:** add `https://github.com/Togarriapa/ha-cartao-continente` as a custom repository (type *Integration*), install **Cartão Continente**, restart. **By hand:** copy `custom_components/cartao_continente` into `config/custom_components/` and restart.
+2. **HACS:** click **Add to my Home Assistant** above (or add `https://github.com/Togarriapa/ha-cartao-continente` as a custom repository, type *Integration*), install **Cartão Continente**, restart. **By hand:** copy `custom_components/cartao_continente` into `config/custom_components/` and restart.
 3. *Settings → Devices & services → Add integration → Cartão Continente*, and pick that mailbox.
 
 The integration reuses the IMAP entry's login, so the password is not stored twice.
