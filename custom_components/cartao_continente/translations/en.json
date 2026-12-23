@@ -1,0 +1,29 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cartão Continente",
+        "description": "Reads the e-invoice emails Continente sends after each purchase. Pick the IMAP mailbox they arrive in (set up with Home Assistant's IMAP integration).",
+        "data": {
+          "imap_entry_id": "Mailbox"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not read that mailbox."
+    },
+    "abort": {
+      "already_configured": "This mailbox is already used for Cartão Continente.",
+      "no_imap": "Set up the IMAP integration for the mailbox that receives the Continente e-invoices first."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": { "name": "Card balance" },
+      "total_earned": { "name": "Earned with the card" },
+      "last_purchase": { "name": "Last purchase" },
+      "last_purchase_time": { "name": "Last purchase time" },
+      "month_spent": { "name": "Spent this month" }
+    }
+  }
+}
