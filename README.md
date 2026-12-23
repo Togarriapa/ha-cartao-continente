@@ -1,5 +1,7 @@
 # Cartão Continente for Home Assistant
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-togarriapa-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/togarriapa)
+
 Unofficial custom integration that shows your [Cartão Continente](https://www.cartaocontinente.pt) balance and purchases in Home Assistant. It reads the **e-invoice emails** Continente sends after each purchase (turn on *Fatura Eletrónica* in your account), because the website's login is protected by reCAPTCHA.
 
 | Sensor | What it shows |
@@ -35,3 +37,11 @@ python tests/test_invoices.py
 ```
 
 Checks the receipt parsing offline (no dependencies).
+
+## Support
+
+If this integration saves you time, you can [buy me a coffee](https://buymeacoffee.com/togarriapa). Thank you!
+
+## License
+
+MIT, see [LICENSE](LICENSE).
