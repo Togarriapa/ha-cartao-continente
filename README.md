@@ -10,6 +10,8 @@ Unofficial custom integration that shows your [Cartão Continente](https://www.c
 | Last purchase time | When the last purchase was made |
 | Spent this month | Sum of this month's receipts, with the count |
 
+It also adds a **Receipt** event (type `new_receipt`) that fires once for each receipt read for the first time, with `store`, `total`, `earned` (points), `balance` and `date`. Receipts are remembered across restarts (in Home Assistant's `.storage`), so a restart does not re-read the mail or re-fire old receipts. Receipts that arrive while Home Assistant is down fire on the next start; a brand-new install does not fire for the mail it finds on its first read.
+
 It checks the mailbox every 30 minutes and only reads emails from `noreply@cartaocontinente.pt` from the last two months. Emails stay unread.
 
 ## Install

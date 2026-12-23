@@ -93,8 +93,9 @@ def _all_mail_folder(imap: imaplib.IMAP4) -> str:
 
 
 def fetch_new_messages(server: str, port: int, username: str, password: str,
-                       since: date, known: set[bytes]) -> dict[bytes, bytes]:
-    """Raw emails from Continente since `since` whose UIDs are not in `known`. Blocking."""
+                       since: date, known: set[bytes]) -> tuple[dict[bytes, bytes], set[bytes]]:
+    """Raw emails from Continente since `since` whose UIDs are not in `known`, and the UIDs of
+    every email in that window (to prune what fell out of it). Blocking."""
     try:
         with imaplib.IMAP4_SSL(server, port, timeout=30) as imap:
             imap.login(username, password)
@@ -103,16 +104,42 @@ def fetch_new_messages(server: str, port: int, username: str, password: str,
             day = f"{since.day:02d}-{MONTHS[since.month - 1]}-{since.year}"
             _, data = imap.uid("SEARCH", None, "FROM", f'"{SENDER}"', "SINCE", day)
             found: dict[bytes, bytes] = {}
-            for uid in (data[0] or b"").split():
+            in_window = set((data[0] or b"").split())
+            for uid in in_window:
                 if uid in known:
                     continue
                 _, parts = imap.uid("FETCH", uid, "(BODY.PEEK[])")  # PEEK: leave them unread
                 raw = next((p[1] for p in parts if isinstance(p, tuple)), None)
                 if raw:
                     found[uid] = raw
-            return found
+            return found, in_window
     except (imaplib.IMAP4.error, OSError) as err:
         raise MailError(str(err)) from err
+
+
+def encode_receipts(parsed: dict[bytes, dict[str, Any] | None]) -> dict[str, dict[str, Any] | None]:
+    """JSON-safe copy for the store: bytes UIDs become str, datetimes ISO strings."""
+    return {
+        uid.decode(): None if r is None else {**r, "time": r["time"].isoformat() if r.get("time") else None}
+        for uid, r in parsed.items()
+    }
+
+
+def decode_receipts(data: dict[str, dict[str, Any] | None]) -> dict[bytes, dict[str, Any] | None]:
+    return {
+        uid.encode(): None if r is None else {**r, "time": datetime.fromisoformat(r["time"]) if r.get("time") else None}
+        for uid, r in data.items()
+    }
+
+
+# shortcut: UIDs are trusted as-is; if the mailbox's UIDVALIDITY ever changes, remove the
+# integration's .storage file (or the entry) so receipts are read again.
+def prune(parsed: dict[bytes, Any], in_window: set[bytes]) -> bool:
+    """Drop entries that fell out of the lookback window. True when something was dropped."""
+    gone = [uid for uid in parsed if uid not in in_window]
+    for uid in gone:
+        del parsed[uid]
+    return bool(gone)
 
 
 def summarize(invoices: list[dict[str, Any]], now: datetime) -> dict[str, Any]:

@@ -18,6 +18,14 @@
     }
   },
   "entity": {
+    "event": {
+      "receipt": {
+        "name": "Receipt",
+        "state_attributes": {
+          "event_type": { "state": { "new_receipt": "New receipt" } }
+        }
+      }
+    },
     "sensor": {
       "balance": { "name": "Card balance" },
       "total_earned": { "name": "Earned with the card" },

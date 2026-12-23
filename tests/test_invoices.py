@@ -1,11 +1,14 @@
 """Offline checks of the receipt parsing. Run: python tests/test_invoices.py"""
 
 from datetime import datetime
+import json
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "custom_components" / "cartao_continente"))
-from invoices import LISBON, _filename_time, amount, parse_invoice_text, summarize  # noqa: E402
+from invoices import (  # noqa: E402
+    LISBON, _filename_time, amount, decode_receipts, encode_receipts, parse_invoice_text, prune, summarize,
+)
 
 # Text as a receipt PDF reads (items trimmed, card numbers left out).
 RECEIPT = """CBD Torres Vedras Arenes
@@ -46,5 +49,16 @@ assert s["last"]["store"] == "CBD Torres Vedras Arenes"
 
 empty = summarize([], datetime(2026, 12, 23, tzinfo=LISBON))
 assert empty["balance"] is None and empty["last"] == {} and empty["month_spent"] == 0
+
+# Store round trip: JSON-safe (str keys, ISO times), back to bytes UIDs and datetimes.
+parsed = {b"7": r, b"8": None}
+stored = encode_receipts(parsed)
+assert json.loads(json.dumps(stored)) == stored and stored["7"]["time"].startswith("2026-12-22T19:40")
+assert decode_receipts(json.loads(json.dumps(stored))) == parsed
+assert decode_receipts(encode_receipts({b"1": {"total": 1.0, "time": None}})) == {b"1": {"total": 1.0, "time": None}}
+
+# Prune: UIDs no longer in the lookback window go, including non-receipts.
+assert prune(parsed, {b"7"}) and list(parsed) == [b"7"]
+assert not prune(parsed, {b"7", b"9"})
 
 print("ok")
